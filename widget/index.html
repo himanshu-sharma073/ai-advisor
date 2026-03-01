@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frisco Basecamp Restaurant & Bar - AI Menu Advisor</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: #eee;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    .demo-content {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .tagline { color: #aaa; margin-bottom: 2rem; }
+    .instructions {
+      background: rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: left;
+      margin-top: 2rem;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .instructions h3 { margin-top: 0; }
+    .instructions ul { margin: 0.5rem 0; padding-left: 1.5rem; }
+  </style>
+</head>
+<body>
+  <div class="demo-content">
+    <h1>Frisco Basecamp Restaurant & Bar</h1>
+    <p class="tagline">Himalayan & Nepali cuisine - authentic flavors, warm hospitality</p>
+    <p>Click the microphone button to chat. The assistant helps you decide what to eat from our variety - suggests dishes, answers questions, and guides you through the menu.</p>
+    <div class="instructions">
+      <h3>Try asking:</h3>
+      <ul>
+        <li>"What do you recommend?"</li>
+        <li>"What's good for vegetarians?"</li>
+        <li>"I want something spicy"</li>
+        <li>"What pairs well with biryani?"</li>
+        <li>"What's popular? What's good for sharing?"</li>
+        <li>"Summarize my order so far"</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Optional: Override config before loading widget -->
+  <script>
+    window.RestaurantBotConfig = {
+      apiUrl: window.location.origin,
+      primaryColor: "#ff5722",
+      restaurantName: "Frisco Basecamp Restaurant & Bar",
+      continuousVoice: true
+    };
+  </script>
+  <script src="/widget.js"></script>
+</body>
+</html>

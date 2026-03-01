@@ -1,0 +1,143 @@
+{
+  "sections": [
+    "PASTA RIGATONI",
+    "WINGS",
+    "SPECIALS !!!",
+    "APPETIZERS /SEETAN",
+    "MOMO / DUMPLINGS",
+    "CHOWMEIN/ NOODLES",
+    "THALI SET",
+    "THUKPA",
+    "BIRYANI",
+    "VEG CURRY",
+    "NON - VEG CURRY",
+    "BREADS",
+    "KID'S MENU",
+    "SOUPS",
+    "SIDES",
+    "BEVERAGES",
+    "DESSERT"
+  ],
+  "items": [
+    {
+      "item": "Butter Chicken Pasta",
+      "price": "12.98",
+      "description": "A fusion favorite blending creamy, spiced butter chicken curry with perfectly cooked pasta and parmesan cheese.",
+      "imageUrl": "https://friscobasecamp-images.s3.us-east-1.amazonaws.com/image-1753986282322-439367101.png",
+      "tags": ["non-veg", "spicy", "creamy", "pasta"],
+      "section": "PASTA RIGATONI"
+    },
+    {
+      "item": "Chicken Tikka Pasta",
+      "price": "12.98",
+      "description": "A delicious fusion of smoky, marinated chicken tikka, pasta and parmesan cheese tossed in a creamy, spiced sauce.",
+      "imageUrl": "https://friscobasecamp-images.s3.us-east-1.amazonaws.com/image-1753554540146-211475263.jpg",
+      "tags": ["non-veg", "spicy", "pasta"],
+      "section": "PASTA RIGATONI"
+    },
+    {
+      "item": "Paneer Tikka Pasta",
+      "price": "12.98",
+      "description": "A rich fusion dish featuring cubes of marinated paneer tikka tossed with pasta and parmesan cheese in a creamy, spiced sauce.",
+      "imageUrl": "https://friscobasecamp-images.s3.us-east-1.amazonaws.com/image-1753987291819-944916475.png",
+      "tags": ["veg", "vegetarian", "spicy", "pasta"],
+      "section": "PASTA RIGATONI"
+    },
+    {
+      "item": "Spicy Buffalo Wings",
+      "price": "9.99",
+      "description": "Crispy chicken wings tossed in our signature spicy buffalo sauce. Served with ranch dressing.",
+      "imageUrl": null,
+      "tags": ["non-veg", "spicy", "wings", "appetizer"],
+      "section": "WINGS"
+    },
+    {
+      "item": "Honey BBQ Wings",
+      "price": "9.99",
+      "description": "Tender wings glazed with sweet honey BBQ sauce.",
+      "imageUrl": null,
+      "tags": ["non-veg", "sweet", "wings", "appetizer"],
+      "section": "WINGS"
+    },
+    {
+      "item": "Vegetable Momos",
+      "price": "7.99",
+      "description": "Steamed dumplings filled with spiced mixed vegetables. Served with chili sauce.",
+      "imageUrl": null,
+      "tags": ["veg", "vegetarian", "spicy", "appetizer"],
+      "section": "MOMO / DUMPLINGS"
+    },
+    {
+      "item": "Chicken Biryani",
+      "price": "14.99",
+      "description": "Fragrant basmati rice cooked with tender chicken, aromatic spices, and saffron.",
+      "imageUrl": null,
+      "tags": ["non-veg", "spicy", "biryani"],
+      "section": "BIRYANI"
+    },
+    {
+      "item": "Veg Biryani",
+      "price": "11.99",
+      "description": "Aromatic rice with mixed vegetables and Indian spices.",
+      "imageUrl": null,
+      "tags": ["veg", "vegetarian", "biryani"],
+      "section": "BIRYANI"
+    },
+    {
+      "item": "Dal Makhani",
+      "price": "8.99",
+      "description": "Creamy black lentils simmered in butter and cream. A vegetarian classic.",
+      "imageUrl": null,
+      "tags": ["veg", "vegetarian", "curry", "creamy"],
+      "section": "VEG CURRY"
+    },
+    {
+      "item": "Chicken Curry",
+      "price": "12.99",
+      "description": "Tender chicken in a rich, spiced tomato-based curry sauce.",
+      "imageUrl": null,
+      "tags": ["non-veg", "spicy", "curry"],
+      "section": "NON - VEG CURRY"
+    },
+    {
+      "item": "Mango Lassi",
+      "price": "4.99",
+      "description": "Refreshing yogurt drink blended with sweet mango. Perfect to cool down.",
+      "imageUrl": null,
+      "tags": ["veg", "sweet", "drink", "beverage"],
+      "section": "BEVERAGES"
+    },
+    {
+      "item": "Masala Chai",
+      "price": "3.49",
+      "description": "Traditional spiced tea with milk, cardamom, and ginger.",
+      "imageUrl": null,
+      "tags": ["veg", "drink", "beverage", "cheap", "budget"],
+      "section": "BEVERAGES"
+    },
+    {
+      "item": "Gulab Jamun",
+      "price": "5.99",
+      "description": "Warm milk dumplings soaked in rose-flavored sugar syrup. Served with vanilla ice cream.",
+      "imageUrl": null,
+      "tags": ["veg", "sweet", "dessert"],
+      "section": "DESSERT"
+    },
+    {
+      "item": "Kids Pasta",
+      "price": "6.99",
+      "description": "Simple butter pasta with cheese. Perfect for little ones.",
+      "imageUrl": null,
+      "tags": ["veg", "kid", "cheap", "budget", "pasta"],
+      "section": "KID'S MENU"
+    },
+    {
+      "item": "Vegetable Soup",
+      "price": "5.49",
+      "description": "Light and comforting vegetable broth with seasonal veggies.",
+      "imageUrl": null,
+      "tags": ["veg", "soup", "cheap", "budget"],
+      "section": "SOUPS"
+    }
+  ]
+}
