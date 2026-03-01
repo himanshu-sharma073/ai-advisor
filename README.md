@@ -64,11 +64,13 @@ Config is optional. Defaults: `apiUrl: "http://localhost:3000"`, `primaryColor: 
 2. Pull a model: `ollama pull llama3.2`
 3. Start the server: `AI_PROVIDER=ollama npm start`
 
-**Groq** – Free tier, no credit card, fast Llama models:
+**Groq** – Free tier, no credit card, fast Llama models. Uses compact prompts to minimize tokens and avoid rate limits:
 
 ```bash
 AI_PROVIDER=groq GROQ_API_KEY=your-key npm start
 ```
+
+Optional: `GROQ_MAX_MENU_ITEMS=50`, `GROQ_MAX_HISTORY=4`, `GROQ_MAX_TOKENS=80` to tune prompt size.
 
 Get a key at [console.groq.com](https://console.groq.com).
 

@@ -1,6 +1,6 @@
 /**
  * Groq API integration - FREE tier, no credit card required.
- * Uses Llama models via OpenAI-compatible API.
+ * Uses compact prompts to minimize tokens, avoid rate limits, and reduce cost.
  * Get key: https://console.groq.com
  */
 
@@ -8,16 +8,22 @@ const { getRecommendations } = require('./nlp');
 
 const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
 const GROQ_MODEL = process.env.GROQ_MODEL || 'llama-3.1-8b-instant';
+const MAX_MENU_ITEMS = parseInt(process.env.GROQ_MAX_MENU_ITEMS || '50', 10);
+const MAX_HISTORY = parseInt(process.env.GROQ_MAX_HISTORY || '4', 10);
+const MAX_TOKENS = parseInt(process.env.GROQ_MAX_TOKENS || '80', 10);
 
-const { buildMenuAdvisorPrompt } = require('./prompts');
+const { buildCompactMenuAdvisorPrompt } = require('./prompts');
 
-function trimMenu(menu) {
-  return (menu?.items || []).slice(0, 120).map(({ item, price, section, tags }) => ({
-    item,
-    price,
-    section,
-    tags: (tags || []).slice(0, 5),
-  }));
+/** Compact format: "item $price tags" per line - minimal tokens. */
+function toCompactMenuText(menu) {
+  const items = (menu?.items || []).slice(0, MAX_MENU_ITEMS);
+  return items
+    .map((i) => {
+      const p = (i.price || '').toString().replace(/\|.*/, '').trim();
+      const t = (i.tags || []).slice(0, 3).join(' ');
+      return `${i.item} $${p} ${t}`.trim();
+    })
+    .join('\n');
 }
 
 async function getGroqRecommendation(message, menu, history = []) {
@@ -27,9 +33,9 @@ async function getGroqRecommendation(message, menu, history = []) {
     return getRecommendations(message, menu, history);
   }
 
-  const menuJson = JSON.stringify({ items: trimMenu(menu) });
-  const systemPrompt = buildMenuAdvisorPrompt(menuJson);
-  const recentHistory = history.slice(-8);
+  const menuText = toCompactMenuText(menu);
+  const systemPrompt = buildCompactMenuAdvisorPrompt(menuText);
+  const recentHistory = history.slice(-MAX_HISTORY);
 
   const messages = [
     { role: 'system', content: systemPrompt },
@@ -50,7 +56,7 @@ async function getGroqRecommendation(message, menu, history = []) {
       body: JSON.stringify({
         model: GROQ_MODEL,
         messages,
-        max_tokens: 120,
+        max_tokens: MAX_TOKENS,
         temperature: 0.7,
       }),
     });

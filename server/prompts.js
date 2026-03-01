@@ -1,6 +1,7 @@
 /**
  * Shared prompts for AI menu advisor / decision helper.
- * Helps customers decide what to eat, explore varieties, suggests questions they can ask.
+ * buildMenuAdvisorPrompt: full prompt for Gemini, HuggingFace, Ollama.
+ * buildCompactPrompt: minimal tokens for Groq (rate limits, cost).
  */
 
 function buildMenuAdvisorPrompt(menuJson) {
@@ -32,6 +33,14 @@ Menu (JSON):
 ${menuJson}`;
 }
 
+/** Compact prompt for Groq: minimal tokens to avoid rate limits and reduce cost. */
+function buildCompactMenuAdvisorPrompt(menuText) {
+  return `Menu advisor for Himalayan/Nepali restaurant. Reply in 1-2 short sentences. Suggest 1-2 items with price from menu. End with a quick question. On "summarize order" list chosen items from history.
+
+Menu:
+${menuText}`;
+}
+
 const WELCOME_MESSAGE = "Hi! I'm your Frisco Basecamp AI menu advisor. What are you in the mood for?";
 
-module.exports = { buildMenuAdvisorPrompt, WELCOME_MESSAGE };
+module.exports = { buildMenuAdvisorPrompt, buildCompactMenuAdvisorPrompt, WELCOME_MESSAGE };
